@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <!-- Ambient Background Layers -->
@@ -90,20 +90,33 @@
 
       <!-- ==================== VIEW 2: UPLOAD ==================== -->
       <div class="view view-upload" id="uploadView" hidden>
-        <header class="card-header">
-          <div class="icon-ring icon-ring-unlocked">
+        <!-- Celebratory 24/04 Birthday Event Banner -->
+        <div class="event-banner" role="banner">
+          <div class="event-banner-glow" aria-hidden="true"></div>
+          <div class="event-banner-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 4.6L19 9.5l-4.2 3.1L16 18l-4-2.8L8 18l1.2-5.4L5 9.5l5.1-1.9L12 3z"></path>
+            </svg>
+            <span>SỰ KIỆN 24/04 • SINH NHẬT NGỌC</span>
+          </div>
+          <div class="event-banner-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-              <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"></path>
+              <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path>
+              <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"></path>
+              <path d="M2 21h20"></path>
+              <path d="M7 8v3"></path>
+              <path d="M12 8v3"></path>
+              <path d="M17 8v3"></path>
+              <path d="M7 4h.01"></path>
+              <path d="M12 4h.01"></path>
+              <path d="M17 4h.01"></path>
             </svg>
           </div>
-          <h1 class="title title-unlocked">Chúc mừng sinh nhật Ngọc!</h1>
-          <p class="subtitle">
-            Hãy tải lên file ảnh có chứa mã QR tài khoản ngân hàng.
+          <h1 class="event-banner-title">Chúc mừng sinh nhật Ngọc!</h1>
+          <p class="event-banner-sub">
+            Hôm nay <strong>24/04</strong> là sinh nhật Ngọc — hãy tải lên file ảnh có chứa mã QR tài khoản ngân hàng bên dưới.
           </p>
-        </header>
+        </div>
 
         <!-- Demo Mode Notice (only shown if FIREBASE_DB_URL is empty) -->
         <div class="demo-banner" id="demoBanner" hidden>

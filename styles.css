@@ -824,6 +824,113 @@ body {
   height: 14px;
 }
 
+/* ==================== BIRTHDAY EVENT BANNER ==================== */
+.event-banner {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 26px 22px 24px;
+  margin-bottom: 24px;
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    rgba(244, 114, 182, 0.16) 0%,
+    rgba(129, 140, 248, 0.18) 50%,
+    rgba(56, 189, 248, 0.16) 100%
+  );
+  border: 1px solid rgba(244, 114, 182, 0.34);
+  box-shadow:
+    0 14px 40px rgba(2, 6, 23, 0.45),
+    0 0 48px rgba(244, 114, 182, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.event-banner-glow {
+  position: absolute;
+  inset: -40% -20%;
+  background: radial-gradient(
+    circle at 50% 20%,
+    rgba(244, 114, 182, 0.24),
+    rgba(56, 189, 248, 0.12) 45%,
+    transparent 70%
+  );
+  pointer-events: none;
+  animation: bannerPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes bannerPulse {
+  from { opacity: 0.7; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1.06); }
+}
+
+.event-banner-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(244, 114, 182, 0.42);
+  color: #fbcfe8;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.event-banner-pill svg {
+  width: 14px;
+  height: 14px;
+  color: #f472b6;
+}
+
+.event-banner-icon {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(244, 114, 182, 0.24), rgba(56, 189, 248, 0.22));
+  border: 1px solid rgba(244, 114, 182, 0.45);
+  color: #fdf2f8;
+  box-shadow: 0 0 32px rgba(244, 114, 182, 0.3);
+}
+
+.event-banner-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.event-banner-title {
+  position: relative;
+  font-size: clamp(1.5rem, 4.4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  background: linear-gradient(135deg, #ffffff 10%, #fbcfe8 55%, #bae6fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 10px;
+}
+
+.event-banner-sub {
+  position: relative;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #e2e8f0;
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+.event-banner-sub strong {
+  color: #fbcfe8;
+  font-weight: 700;
+}
+
 /* ==================== WELCOME MODAL ==================== */
 .modal-backdrop {
   position: fixed;
