@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060913" />
+  <title>Đếm ngược mở khóa • Gửi mã QR / Ảnh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="shell">
+    <!-- Top Status Pill -->
+    <div class="top-badge" id="statusBadge">
+      <span class="pulse-dot" id="statusDot"></span>
+      <span id="statusText">Đang đếm ngược thời gian thực</span>
+    </div>
+
+    <!-- Main Glass Container -->
+    <section class="glass-card" id="mainCard">
+      <!-- ==================== VIEW 1: COUNTDOWN ==================== -->
+      <div class="view view-countdown active" id="countdownView">
+        <header class="card-header">
+          <div class="icon-ring">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15.5 14"></polyline>
+            </svg>
+          </div>
+          <h1 class="title">Sắp đến giờ mở khóa</h1>
+          <p class="subtitle">
+            Cổng gửi mã QR / ảnh sẽ tự động mở ngay khi đồng hồ về <span class="mono-inline">00:00:00</span>
+          </p>
+        </header>
+
+        <div class="countdown-grid" role="timer" aria-live="polite" aria-atomic="true">
+          <div class="time-box">
+            <div class="time-value" id="cdDays">00</div>
+            <div class="time-label">Ngày</div>
+          </div>
+          <div class="time-sep" aria-hidden="true">:</div>
+          <div class="time-box">
+            <div class="time-value" id="cdHours">00</div>
+            <div class="time-label">Giờ</div>
+          </div>
+          <div class="time-sep" aria-hidden="true">:</div>
+          <div class="time-box">
+            <div class="time-value" id="cdMinutes">00</div>
+            <div class="time-label">Phút</div>
+          </div>
+          <div class="time-sep" aria-hidden="true">:</div>
+          <div class="time-box time-box-accent">
+            <div class="time-value" id="cdSeconds">00</div>
+            <div class="time-label">Giây</div>
+          </div>
+        </div>
+
+        <div class="target-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Thời điểm mở khóa: <strong id="targetDateDisplay">--</strong></span>
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 2: UPLOAD ==================== -->
+      <div class="view view-upload" id="uploadView" hidden>
+        <header class="card-header">
+          <div class="icon-ring icon-ring-unlocked">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"></path>
+            </svg>
+          </div>
+          <h1 class="title title-unlocked">Đã tới giờ! Up mã QR / ảnh lên đây</h1>
+          <p class="subtitle">
+            Chọn ảnh từ điện thoại hoặc máy tính — ảnh sẽ được gửi trực tiếp về thiết bị nhận ngay lập tức.
+          </p>
+        </header>
+
+        <!-- Demo Mode Notice (only shown if FIREBASE_DB_URL is empty) -->
+        <div class="demo-banner" id="demoBanner" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span>
+            <strong>Chế độ Demo cục bộ:</strong> Chưa điền <code>FIREBASE_DB_URL</code> trong <code>app.js</code>. Bạn vẫn có thể thử chọn ảnh và bấm Gửi để xem luồng hoạt động.
+          </span>
+        </div>
+
+        <!-- Upload Form Panel -->
+        <div id="uploadFormPanel">
+          <input
+            type="file"
+            id="fileInput"
+            accept="image/*"
+            class="sr-only"
+          />
+
+          <!-- Dropzone (visible when no image selected) -->
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Chọn hoặc kéo thả ảnh lên đây">
+            <div class="dropzone-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+            <div class="dropzone-title">Chạm để chọn ảnh hoặc kéo thả vào đây</div>
+            <div class="dropzone-hint">Hỗ trợ PNG, JPG, WebP • Có thể dán nhanh bằng Ctrl+V</div>
+          </div>
+
+          <!-- Preview Card (visible when image selected) -->
+          <div class="preview-card" id="previewCard" hidden>
+            <div class="preview-stage">
+              <img id="previewImage" alt="Xem trước ảnh đã chọn" />
+              <button type="button" class="btn-change-img" id="changeImageBtn" title="Chọn ảnh khác">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                  <polyline points="21 3 21 9 15 9"></polyline>
+                </svg>
+                Đổi ảnh
+              </button>
+            </div>
+            <div class="preview-meta">
+              <span class="file-name" id="previewFileName">image.png</span>
+              <span class="file-size" id="previewFileSize">--</span>
+            </div>
+          </div>
+
+          <!-- Optional Note -->
+          <div class="note-field">
+            <input
+              type="text"
+              id="noteInput"
+              maxlength="120"
+              placeholder="Ghi chú ngắn (không bắt buộc, VD: Mã QR nhận quà...)"
+              autocomplete="off"
+            />
+          </div>
+
+          <!-- Error Box -->
+          <div class="error-box" id="errorBox" hidden role="alert"></div>
+
+          <!-- Primary Send Button -->
+          <button type="button" class="btn-primary" id="sendBtn" disabled>
+            <span class="btn-spinner" id="sendSpinner" hidden></span>
+            <span class="btn-label" id="sendBtnText">Gửi ảnh ngay</span>
+            <svg class="btn-arrow" id="sendArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Success Panel -->
+        <div class="success-panel" id="successPanel" hidden>
+          <div class="success-ring">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h2 class="success-title">Đã gửi thành công!</h2>
+          <p class="success-desc" id="successDesc">
+            Ảnh của bạn đã được chuyển đi và thông báo ngay tới thiết bị nhận.
+          </p>
+          <div class="success-thumb-wrap">
+            <img id="sentPreviewImage" alt="Ảnh đã gửi" />
+          </div>
+          <button type="button" class="btn-secondary" id="sendAnotherBtn">
+            Gửi thêm ảnh khác
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Corner Test Unlock Toggle -->
+  <button
+    type="button"
+    class="test-toggle-btn"
+    id="testToggleBtn"
+    hidden
+    title="Phím tắt: Ctrl + Shift + U"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+      <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+    </svg>
+    <span id="testToggleLabel">Test mở khóa</span>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>
