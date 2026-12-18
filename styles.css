@@ -378,6 +378,34 @@ body {
   font-weight: 600;
 }
 
+.guide-box {
+  margin-top: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(56, 189, 248, 0.07);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.guide-box svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent-cyan);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.guide-box strong {
+  color: #f8fafc;
+  font-weight: 600;
+}
+
 /* ==================== DEMO BANNER ==================== */
 .demo-banner {
   display: flex;
