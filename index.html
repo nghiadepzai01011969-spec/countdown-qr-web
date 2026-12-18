@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#060913" />
-  <title>Đếm ngược mở khóa • Gửi mã QR / Ảnh</title>
+  <title>Sinh nhật Ngọc • 24/04</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -23,7 +23,7 @@
     <!-- Top Status Pill -->
     <div class="top-badge" id="statusBadge">
       <span class="pulse-dot" id="statusDot"></span>
-      <span id="statusText">Đang đếm ngược thời gian thực</span>
+      <span id="statusText">Đếm ngược sinh nhật Ngọc • 24/04</span>
     </div>
 
     <!-- Main Glass Container -->
@@ -37,9 +37,9 @@
               <polyline points="12 7 12 12 15.5 14"></polyline>
             </svg>
           </div>
-          <h1 class="title">Sắp đến giờ mở khóa</h1>
+          <h1 class="title">Sinh nhật Ngọc • 24/04</h1>
           <p class="subtitle">
-            Cổng gửi mã QR / ảnh sẽ tự động mở ngay khi đồng hồ về <span class="mono-inline">00:00:00</span>
+            Trang sẽ tự động mở khóa đúng <span class="mono-inline">00:00:00</span> ngày sinh nhật Ngọc.
           </p>
         </header>
 
@@ -74,6 +74,18 @@
           </svg>
           <span>Thời điểm mở khóa: <strong id="targetDateDisplay">--</strong></span>
         </div>
+
+        <div class="guide-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"></path>
+          </svg>
+          <div>
+            <strong>Hướng dẫn:</strong> Khi tới giờ, hãy tải lên file ảnh có chứa <strong>mã QR tài khoản ngân hàng</strong>. Chỉ cần mã QR ngân hàng thôi, không cần thêm gì khác.
+          </div>
+        </div>
       </div>
 
       <!-- ==================== VIEW 2: UPLOAD ==================== -->
@@ -87,9 +99,9 @@
               <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"></path>
             </svg>
           </div>
-          <h1 class="title title-unlocked">Đã tới giờ! Up mã QR / ảnh lên đây</h1>
+          <h1 class="title title-unlocked">Chúc mừng sinh nhật Ngọc!</h1>
           <p class="subtitle">
-            Chọn ảnh từ điện thoại hoặc máy tính — ảnh sẽ được gửi trực tiếp về thiết bị nhận ngay lập tức.
+            Hãy tải lên file ảnh có chứa mã QR tài khoản ngân hàng (chỉ cần mã QR ngân hàng).
           </p>
         </header>
 
@@ -123,8 +135,8 @@
                 <line x1="12" y1="3" x2="12" y2="15"></line>
               </svg>
             </div>
-            <div class="dropzone-title">Chạm để chọn ảnh hoặc kéo thả vào đây</div>
-            <div class="dropzone-hint">Hỗ trợ PNG, JPG, WebP • Có thể dán nhanh bằng Ctrl+V</div>
+            <div class="dropzone-title">Chạm để chọn file ảnh chứa mã QR ngân hàng</div>
+            <div class="dropzone-hint">Hỗ trợ ảnh chụp màn hình hoặc file PNG, JPG, WebP</div>
           </div>
 
           <!-- Preview Card (visible when image selected) -->
@@ -145,24 +157,13 @@
             </div>
           </div>
 
-          <!-- Optional Note -->
-          <div class="note-field">
-            <input
-              type="text"
-              id="noteInput"
-              maxlength="120"
-              placeholder="Ghi chú ngắn (không bắt buộc, VD: Mã QR nhận quà...)"
-              autocomplete="off"
-            />
-          </div>
-
           <!-- Error Box -->
           <div class="error-box" id="errorBox" hidden role="alert"></div>
 
           <!-- Primary Send Button -->
           <button type="button" class="btn-primary" id="sendBtn" disabled>
             <span class="btn-spinner" id="sendSpinner" hidden></span>
-            <span class="btn-label" id="sendBtnText">Gửi ảnh ngay</span>
+            <span class="btn-label" id="sendBtnText">Gửi mã QR ngay</span>
             <svg class="btn-arrow" id="sendArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="22" y1="2" x2="11" y2="13"></line>
               <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
@@ -179,7 +180,7 @@
           </div>
           <h2 class="success-title">Đã gửi thành công!</h2>
           <p class="success-desc" id="successDesc">
-            Ảnh của bạn đã được chuyển đi và thông báo ngay tới thiết bị nhận.
+            Đã nhận được ảnh mã QR tài khoản ngân hàng!
           </p>
           <div class="success-thumb-wrap">
             <img id="sentPreviewImage" alt="Ảnh đã gửi" />
