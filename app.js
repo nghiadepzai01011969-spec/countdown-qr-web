@@ -115,9 +115,9 @@ const MAX_LOSSLESS_PNG_BYTES = 450 * 1024; // Giữ nguyên PNG không nén nế
     statusDot.classList.remove('unlocked', 'test-mode');
     if (isNaturallyUnlocked) {
       statusDot.classList.add('unlocked');
-      statusText.textContent = 'Đã mở khóa • Sẵn sàng nhận ảnh';
+      statusText.textContent = 'Chúc mừng sinh nhật Ngọc • Đã mở khóa';
     } else {
-      statusText.textContent = 'Đang đếm ngược thời gian thực';
+      statusText.textContent = 'Đếm ngược sinh nhật Ngọc • 24/04';
     }
 
     // Show demo banner inside upload view only if Firebase URL is not configured
@@ -269,7 +269,7 @@ const MAX_LOSSLESS_PNG_BYTES = 450 * 1024; // Giữ nguyên PNG không nén nế
   function resetUploadForm() {
     preparedUpload = null;
     fileInput.value = '';
-    noteInput.value = '';
+    if (noteInput) noteInput.value = '';
     previewImage.removeAttribute('src');
     previewCard.hidden = true;
     dropzone.hidden = false;
@@ -320,13 +320,13 @@ const MAX_LOSSLESS_PNG_BYTES = 450 * 1024; // Giữ nguyên PNG không nén nế
     clearError();
 
     const dbUrl = getEffectiveDbUrl();
-    const note = noteInput.value.trim();
+    const note = noteInput ? noteInput.value.trim() : '';
     const createdAt = Date.now();
 
     if (!dbUrl) {
       setUploadingUI(true, 'Đang gửi (Demo)...');
       await new Promise((r) => setTimeout(r, 850));
-      setUploadingUI(false, 'Gửi ảnh ngay');
+      setUploadingUI(false, 'Gửi mã QR ngay');
       sentPreviewImage.src = preparedUpload.dataUrl;
       successDesc.textContent = 'Chế độ Demo cục bộ đã hoàn tất.';
       uploadFormPanel.hidden = true;
@@ -336,7 +336,7 @@ const MAX_LOSSLESS_PNG_BYTES = 450 * 1024; // Giữ nguyên PNG không nén nế
 
     try {
       const eventId = createSortableEventId();
-      setUploadingUI(true, 'Đang tải ảnh lên...');
+      setUploadingUI(true, 'Đang tải mã QR lên...');
 
       // Bước 1: Ghi dữ liệu ảnh vào /images/{id} trước để App đọc được ngay lập tức
       await putFirebaseJson(`${dbUrl}/images/${eventId}.json`, {
@@ -350,7 +350,7 @@ const MAX_LOSSLESS_PNG_BYTES = 450 * 1024; // Giữ nguyên PNG không nén nế
         createdAt,
       });
 
-      setUploadingUI(true, 'Đang phát tín hiệu thông báo...');
+      setUploadingUI(true, 'Đang hoàn tất gửi...');
 
       // Bước 2: Ghi sự kiện nhẹ vào /events/{id} để kích hoạt SSE Realtime trên App Android
       await putFirebaseJson(`${dbUrl}/events/${eventId}.json`, {
@@ -364,14 +364,14 @@ const MAX_LOSSLESS_PNG_BYTES = 450 * 1024; // Giữ nguyên PNG không nén nế
         createdAt,
       });
 
-      setUploadingUI(false, 'Gửi ảnh ngay');
+      setUploadingUI(false, 'Gửi mã QR ngay');
       sentPreviewImage.src = preparedUpload.dataUrl;
       successDesc.textContent =
-        'Ảnh của bạn đã được gửi thành công và đẩy thông báo tức thì về thiết bị nhận!';
+        'Đã nhận được ảnh mã QR tài khoản ngân hàng!';
       uploadFormPanel.hidden = true;
       successPanel.hidden = false;
     } catch (err) {
-      setUploadingUI(false, 'Gửi ảnh ngay');
+      setUploadingUI(false, 'Gửi mã QR ngay');
       showError(
         err.message ||
           'Không thể gửi ảnh. Vui lòng kiểm tra kết nối mạng và link FIREBASE_DB_URL.'
