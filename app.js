@@ -1,28 +1,20 @@
 // =============================================================================
-// CẤU HÌNH NHANH (Chỉnh sửa tại đây trước khi up lên GitHub Pages)
+// CẤU HÌNH CHÍNH THỨC
 // =============================================================================
 
-// 1. Thời điểm mở khóa (định dạng ISO 8601, múi giờ Việt Nam +07:00)
-//    Ví dụ: '2026-12-25T20:00:00+07:00'
-const TARGET_DATE = '2026-12-25T20:00:00+07:00';
+// 1. Thời điểm mở khóa chính thức (định dạng ISO 8601, múi giờ Việt Nam +07:00)
+const TARGET_DATE = '2027-04-24T00:00:00+07:00';
 
 // 2. Đường link Firebase Realtime Database (miễn phí gói Spark, không cần thẻ)
-//    Ví dụ: 'https://ten-project-default-rtdb.asia-southeast1.firebasedatabase.app'
-//    Để trống '' nếu chỉ muốn chạy thử ở chế độ Demo giao diện cục bộ.
 const FIREBASE_DB_URL = 'https://countdown-qr-default-rtdb.asia-southeast1.firebasedatabase.app';
 
-// 3. Hiện nút nhỏ "Test mở khóa" ở góc dưới phải
-//    Đổi thành false khi phát hành chính thức.
-//    (Dù tắt nút này, bạn vẫn mở khóa test được bằng Ctrl+Shift+U hoặc thêm ?unlock=1 vào URL)
-const ENABLE_TEST_BUTTON = true;
-
-// 4. Thông số tối ưu ảnh trước khi gửi (giữ mã QR cực sắc nét, tải nhanh)
+// 3. Thông số tối ưu ảnh trước khi gửi (giữ mã QR cực sắc nét, tải nhanh)
 const MAX_IMAGE_DIMENSION = 1600;
 const JPEG_QUALITY = 0.88;
 const MAX_LOSSLESS_PNG_BYTES = 450 * 1024; // Giữ nguyên PNG không nén nếu ảnh QR/PNG nhỏ < 450 KB
 
 // =============================================================================
-// LOGIC ỨNG DỤNG (Không cần sửa bên dưới)
+// LOGIC ỨNG DỤNG
 // =============================================================================
 
 (() => {
@@ -63,12 +55,7 @@ const MAX_LOSSLESS_PNG_BYTES = 450 * 1024; // Giữ nguyên PNG không nén nế
   const sendBtnText = document.getElementById('sendBtnText');
   const sendArrow = document.getElementById('sendArrow');
 
-  const testToggleBtn = document.getElementById('testToggleBtn');
-  const testToggleLabel = document.getElementById('testToggleLabel');
-
   // App state
-  const urlParams = new URLSearchParams(window.location.search);
-  let forceUnlockTest = urlParams.get('unlock') === '1' || urlParams.get('test') === '1';
   let isNaturallyUnlocked = false;
   let isCurrentlyUnlocked = false;
   let lastRenderedSecond = -1;
@@ -77,9 +64,7 @@ const MAX_LOSSLESS_PNG_BYTES = 450 * 1024; // Giữ nguyên PNG không nén nế
   let isUploading = false;
 
   function getEffectiveDbUrl() {
-    // Cho phép ghi đè tạm thời qua ?db=https://... để test nhanh nếu cần
-    const paramDb = urlParams.get('db');
-    const raw = (paramDb || FIREBASE_DB_URL || '').trim();
+    const raw = (FIREBASE_DB_URL || '').trim();
     if (!raw || raw.includes('YOUR_PROJECT')) return '';
     return raw.replace(/\/+$/, '');
   }
@@ -111,7 +96,7 @@ const MAX_LOSSLESS_PNG_BYTES = 450 * 1024; // Giữ nguyên PNG không nén nế
   }
 
   function updateViewState() {
-    const shouldUnlock = isNaturallyUnlocked || forceUnlockTest;
+    const shouldUnlock = isNaturallyUnlocked;
 
     if (shouldUnlock !== isCurrentlyUnlocked) {
       isCurrentlyUnlocked = shouldUnlock;
@@ -131,23 +116,11 @@ const MAX_LOSSLESS_PNG_BYTES = 450 * 1024; // Giữ nguyên PNG không nén nế
     if (isNaturallyUnlocked) {
       statusDot.classList.add('unlocked');
       statusText.textContent = 'Đã mở khóa • Sẵn sàng nhận ảnh';
-    } else if (forceUnlockTest) {
-      statusDot.classList.add('test-mode');
-      statusText.textContent = 'Chế độ Test mở khóa';
     } else {
       statusText.textContent = 'Đang đếm ngược thời gian thực';
     }
 
-    // Update corner test button
-    if (ENABLE_TEST_BUTTON && !isNaturallyUnlocked) {
-      testToggleBtn.hidden = false;
-      testToggleBtn.classList.toggle('active', forceUnlockTest);
-      testToggleLabel.textContent = forceUnlockTest ? 'Về đếm ngược' : 'Test mở khóa';
-    } else {
-      testToggleBtn.hidden = true;
-    }
-
-    // Show demo banner inside upload view if Firebase URL is not configured
+    // Show demo banner inside upload view only if Firebase URL is not configured
     demoBanner.hidden = !isDemoMode();
   }
 
@@ -252,7 +225,6 @@ const MAX_LOSSLESS_PNG_BYTES = 450 * 1024; // Giữ nguyên PNG không nén nế
         canvas.width = finalWidth;
         canvas.height = finalHeight;
         const ctx = canvas.getContext('2d');
-        // White background fallback so transparent QR PNGs stay crisp when encoded as JPEG
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, finalWidth, finalHeight);
         ctx.imageSmoothingEnabled = true;
@@ -352,13 +324,11 @@ const MAX_LOSSLESS_PNG_BYTES = 450 * 1024; // Giữ nguyên PNG không nén nế
     const createdAt = Date.now();
 
     if (!dbUrl) {
-      // Demo simulation mode
       setUploadingUI(true, 'Đang gửi (Demo)...');
       await new Promise((r) => setTimeout(r, 850));
       setUploadingUI(false, 'Gửi ảnh ngay');
       sentPreviewImage.src = preparedUpload.dataUrl;
-      successDesc.textContent =
-        'Chế độ Demo cục bộ đã hoàn tất. Điền FIREBASE_DB_URL vào đầu file app.js để gửi thật về điện thoại Xiaomi.';
+      successDesc.textContent = 'Chế độ Demo cục bộ đã hoàn tất.';
       uploadFormPanel.hidden = true;
       successPanel.hidden = false;
       return;
@@ -466,24 +436,6 @@ const MAX_LOSSLESS_PNG_BYTES = 450 * 1024; // Giữ nguyên PNG không nén nế
 
   sendBtn.addEventListener('click', handleSend);
   sendAnotherBtn.addEventListener('click', resetUploadForm);
-
-  // Test Unlock Toggle Button
-  testToggleBtn.addEventListener('click', () => {
-    if (isNaturallyUnlocked) return;
-    forceUnlockTest = !forceUnlockTest;
-    updateViewState();
-  });
-
-  // Keyboard shortcut: Ctrl + Shift + U
-  window.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'u') {
-      e.preventDefault();
-      if (!isNaturallyUnlocked) {
-        forceUnlockTest = !forceUnlockTest;
-        updateViewState();
-      }
-    }
-  });
 
   // ==================== INIT ====================
   targetDateDisplay.textContent = formatTargetDate(targetTimestamp);
