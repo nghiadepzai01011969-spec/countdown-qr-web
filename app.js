@@ -54,6 +54,8 @@ const MAX_LOSSLESS_PNG_BYTES = 450 * 1024; // Giữ nguyên PNG không nén nế
   const sendSpinner = document.getElementById('sendSpinner');
   const sendBtnText = document.getElementById('sendBtnText');
   const sendArrow = document.getElementById('sendArrow');
+  const welcomeModal = document.getElementById('welcomeModal');
+  const closeWelcomeBtn = document.getElementById('closeWelcomeBtn');
 
   // App state
   let isNaturallyUnlocked = false;
@@ -437,8 +439,32 @@ const MAX_LOSSLESS_PNG_BYTES = 450 * 1024; // Giữ nguyên PNG không nén nế
   sendBtn.addEventListener('click', handleSend);
   sendAnotherBtn.addEventListener('click', resetUploadForm);
 
+  // Welcome modal dismiss
+  function hideWelcomeModal() {
+    if (welcomeModal) welcomeModal.hidden = true;
+  }
+
+  if (closeWelcomeBtn) {
+    closeWelcomeBtn.addEventListener('click', hideWelcomeModal);
+  }
+  if (welcomeModal) {
+    welcomeModal.addEventListener('click', (e) => {
+      if (e.target === welcomeModal) hideWelcomeModal();
+    });
+  }
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && welcomeModal && !welcomeModal.hidden) {
+      hideWelcomeModal();
+    }
+  });
+
   // ==================== INIT ====================
   targetDateDisplay.textContent = formatTargetDate(targetTimestamp);
   updateViewState();
   tickCountdown();
+
+  // Show birthday & bank QR instruction popup right on open (when still counting down)
+  if (welcomeModal && !isNaturallyUnlocked) {
+    welcomeModal.hidden = false;
+  }
 })();
