@@ -58,6 +58,7 @@ const MAX_LOSSLESS_PNG_BYTES = 450 * 1024; // Giữ nguyên PNG không nén nế
   const closeWelcomeBtn = document.getElementById('closeWelcomeBtn');
 
   // App state
+  let forceUnlockTest = false;
   let isNaturallyUnlocked = false;
   let isCurrentlyUnlocked = false;
   let lastRenderedSecond = -1;
@@ -98,11 +99,12 @@ const MAX_LOSSLESS_PNG_BYTES = 450 * 1024; // Giữ nguyên PNG không nén nế
   }
 
   function updateViewState() {
-    const shouldUnlock = isNaturallyUnlocked;
+    const shouldUnlock = isNaturallyUnlocked || forceUnlockTest;
 
     if (shouldUnlock !== isCurrentlyUnlocked) {
       isCurrentlyUnlocked = shouldUnlock;
       if (shouldUnlock) {
+        if (welcomeModal) welcomeModal.hidden = true;
         countdownView.hidden = true;
         uploadView.hidden = false;
         mainCard.classList.add('is-unlocked');
@@ -118,6 +120,9 @@ const MAX_LOSSLESS_PNG_BYTES = 450 * 1024; // Giữ nguyên PNG không nén nế
     if (isNaturallyUnlocked) {
       statusDot.classList.add('unlocked');
       statusText.textContent = 'Chúc mừng sinh nhật Ngọc • Đã mở khóa';
+    } else if (forceUnlockTest) {
+      statusDot.classList.add('test-mode');
+      statusText.textContent = 'Chế độ Test • Nhấn Ctrl+Shift+Alt+N để quay lại';
     } else {
       statusText.textContent = 'Đếm ngược sinh nhật Ngọc • 24/04';
     }
@@ -455,6 +460,21 @@ const MAX_LOSSLESS_PNG_BYTES = 450 * 1024; // Giữ nguyên PNG không nén nế
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && welcomeModal && !welcomeModal.hidden) {
       hideWelcomeModal();
+      return;
+    }
+
+    // Hidden test unlock shortcut: Ctrl + Shift + Alt + N
+    if (
+      e.ctrlKey &&
+      e.shiftKey &&
+      e.altKey &&
+      (e.code === 'KeyN' || (e.key && e.key.toLowerCase() === 'n'))
+    ) {
+      e.preventDefault();
+      if (!isNaturallyUnlocked) {
+        forceUnlockTest = !forceUnlockTest;
+        updateViewState();
+      }
     }
   });
 
